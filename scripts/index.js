@@ -36,6 +36,7 @@ const profileEditCloseBtn = profileEditModal.querySelector(".modal__close-btn");
 const profileNameText = document.querySelector(".profile__name");
 const profileDescriptionText = document.querySelector(".profile__description");
 const editProfileForm = profileEditModal.querySelector(".modal__form");
+
 const profileNameInputText = editProfileForm.querySelector(
   "#profile-name-input",
 );
@@ -48,6 +49,7 @@ const newPostModal = document.querySelector("#new-post-modal");
 const newPostCloseBtn = newPostModal.querySelector(".modal__close-btn");
 
 const addBtnFormElement = newPostModal.querySelector(".modal__form");
+const cardSubmitBtn = newPostModal.querySelector(".modal__submit-btn");
 const cardLinkInput = newPostModal.querySelector("#card-image-input");
 const cardNameInput = newPostModal.querySelector("#card-caption-input");
 
@@ -60,6 +62,8 @@ const expandImagePreview = expandViewModal.querySelector(".modal__popup-img");
 const expandViewModalCloseBtn = expandViewModal.querySelector(
   ".modal__close-btn_type_preview",
 );
+
+const modals = document.querySelectorAll(".modal");
 
 function getCardElement(data) {
   const cardElement = cardTemplate.content.cloneNode(true);
@@ -89,17 +93,36 @@ function getCardElement(data) {
   return cardElement;
 }
 
+function handleEscape(evt) {
+  if (evt.key === "Escape") {
+    const openedModal = document.querySelector(".modal_is-opened");
+    if (openedModal) {
+      closeModal(openedModal);
+    }
+  }
+}
+
 function openModal(modal) {
   modal.classList.add("modal_is-opened");
+  document.addEventListener("keydown", handleEscape);
 }
 
 function closeModal(modal) {
   modal.classList.remove("modal_is-opened");
+  document.removeEventListener("keydown", handleEscape);
 }
 
 function openProfileEditModal() {
   profileNameInputText.value = profileNameText.textContent;
   profileDescriptionInputText.value = profileDescriptionText.textContent;
+  resetValidation(editProfileForm, [
+    profileNameInputText,
+    profileDescriptionInputText,
+  ]);
+  const editProfileSubmitBtn = editProfileForm.querySelector(
+    config.submitBtnSelector,
+  );
+  disableButton(editProfileSubmitBtn, config);
   openModal(profileEditModal);
 }
 
@@ -112,19 +135,25 @@ function handleProfileFormSubmit(evt) {
 
 function handleAddCardSubmit(evt) {
   evt.preventDefault();
-  if (!cardNameInput.value.trim() || !cardLinkInput.value.trim()) {
-    return;
-  }
   const cardPrefill = { name: cardNameInput.value, link: cardLinkInput.value };
   const newCardElement = getCardElement(cardPrefill);
-  closeModal(newPostModal);
-  addBtnFormElement.reset();
   cardsList.prepend(newCardElement);
+  evt.target.reset();
+  disableButton(cardSubmitBtn, config);
+  closeModal(newPostModal);
 }
 
 function setupCloseListener(closeBtn, modal) {
   closeBtn.addEventListener("click", () => closeModal(modal));
 }
+
+modals.forEach((modal) => {
+  modal.addEventListener("mousedown", (evt) => {
+    if (evt.target.classList.contains("modal_is-opened")) {
+      closeModal(modal);
+    }
+  });
+});
 
 profileEditBtn.addEventListener("click", openProfileEditModal);
 editProfileForm.addEventListener("submit", handleProfileFormSubmit);

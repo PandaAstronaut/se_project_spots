@@ -64,7 +64,7 @@
             <img src="./images/x-icon.svg" alt="icon of an X" />
           </button>
           <h2 class="modal__title">Edit Profile</h2>
-          <form class="modal__form">
+          <form class="modal__form" id="edit-profile-form" novalidate>
             <label for="profile-name-input" class="modal__label">
               Name
               <input
@@ -72,7 +72,11 @@
                 type="text"
                 class="modal__input"
                 placeholder="Type your name"
+                minlength="2"
+                maxlength="40"
+                required
               />
+              <span class="modal__error" id="profile-name-input-error"></span>
             </label>
             <label for="profile-description-input" class="modal__label">
               Description
@@ -81,7 +85,14 @@
                 type="text"
                 class="modal__input"
                 placeholder="Describe yourself"
+                minlength="2"
+                maxlength="200"
+                required
               />
+              <span
+                class="modal__error"
+                id="profile-description-input-error"
+              ></span>
             </label>
             <button type="submit" class="modal__submit-btn">Save</button>
           </form>
@@ -93,7 +104,7 @@
             <img src="./images/x-icon.svg" alt="icon of an X" />
           </button>
           <h2 class="modal__title">New post</h2>
-          <form class="modal__form">
+          <form class="modal__form" id="new-post-form" novalidate>
             <label for="card-image-input" class="modal__label">
               Image link
               <input
@@ -103,6 +114,7 @@
                 placeholder="Place a link to the picture"
                 required
               />
+              <span class="modal__error" id="card-image-input-error"></span>
             </label>
             <label for="card-caption-input" class="modal__label">
               Description
@@ -111,8 +123,11 @@
                 type="text"
                 class="modal__input"
                 placeholder="Type your caption"
+                minlength="2"
+                maxlength="30"
                 required
               />
+              <span class="modal__error" id="card-caption-input-error"></span>
             </label>
             <button type="submit" class="modal__submit-btn">Save</button>
           </form>
@@ -131,6 +146,7 @@
         </div>
       </div>
     </div>
+    <script src="./scripts/validation.js"></script>
     <script src="./scripts/index.js"></script>
   </body>
 </html>
