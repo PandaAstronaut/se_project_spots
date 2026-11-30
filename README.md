@@ -12,10 +12,6 @@
 
 This webppage is deployed to GitHub Pages
 
-### Deployment note from coder
-
-- Brief and walkthrough videos displayed tutor using the main branch to deploy to GitHub Pages. I was not able to do this because the save button on the browser was greyed-out for me, despite hours of attempting to remedy this via making a query on the TripleTen Community Hub, asking Dot and Gemini AI their opinions, and even reading and trying to follow along with multiple troubleshooting documentations. I kept getting a 404 Error when trying to load my webpage, but I ended up scheduling a 1 on 1 zoom meeting and the instructor helped me create a new branch (deploy-test), which after selecting, I was able to git push and deploy the project!
-
 - [Deployment Link](https://pandaastronaut.github.io/se_project_spots/)
 
 ## Loom Project Pitch Video
@@ -24,10 +20,10 @@ this project was made along with a project pitch video, which was recorded using
 
 - Loom link: https://drive.google.com/file/d/1GMWxGXU7kFIA-mI2nAJhOkRUhpFMT0Ov/view?usp=drive_link
 
-### IMPORTANT: Please review deploy-test branch instead of main
+### Project Pitch Video: Spots Stage 9
 
-- Because I was unable to publish my main branch to GitHub Pages, deploy-test is the branch that was. There is where all of my updates and commits are going. Thank you!
+- Video link: https://drive.google.com/file/d/16DjW4D2ZSZ1L4jd04ZOIZ0FK_4OzJdvZ/view?usp=drive_link
 
-## UPDATE: working branch has been switched back to main per request of a tutor
+### BE ADVISED: LOOM IS NOW REQUIRING A PAID SUBSCRIPTION:
 
-- Hopefully this fixes the issue of stage 3 not getting accepted.
+- I was unable to download my project pitch video for Spots Stage 9 because Loom had a locked icon beside the download option and when i clicked said icon I was taken to a webpage that was asking me to pay $100 to access the feature.
