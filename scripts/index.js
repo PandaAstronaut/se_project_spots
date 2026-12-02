@@ -115,10 +115,11 @@ function closeModal(modal) {
 function openProfileEditModal() {
   profileNameInputText.value = profileNameText.textContent;
   profileDescriptionInputText.value = profileDescriptionText.textContent;
-  resetValidation(editProfileForm, [
-    profileNameInputText,
-    profileDescriptionInputText,
-  ]);
+  resetValidation(
+    editProfileForm,
+    [profileNameInputText, profileDescriptionInputText],
+    config,
+  );
   const editProfileSubmitBtn = editProfileForm.querySelector(
     config.submitBtnSelector,
   );
